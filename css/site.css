@@ -359,7 +359,7 @@ h3{font-size:clamp(34px,4vw,46px)}
   .hero-abaixo .acoes{width:100%;display:grid;grid-template-columns:1fr;gap:10px}
   .hero-abaixo .btn{width:100%}
   /* números viram faixa de arrastar */
-  .numeros{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:20px calc(var(--gut)*-1) 0;padding:16px var(--gut) 4px;scrollbar-width:none;border-top:0}
+  .numeros{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);gap:10px;margin:20px 0 0;padding:16px var(--gut) 4px;scrollbar-width:none;border-top:0}
   .numeros::-webkit-scrollbar{display:none}
   .numeros>div{flex:0 0 46%;scroll-snap-align:start;background:rgba(155,233,223,.08);border:1px solid rgba(155,233,223,.2);border-radius:14px;padding:12px 14px}
   .numeros b{font-size:38px}
