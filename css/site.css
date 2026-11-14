@@ -413,3 +413,50 @@ h3{font-size:clamp(34px,4vw,46px)}
   .mapa-dica{display:none}
 }
 @media (max-width:760px){.bilhete.sobe.visto,.bilhete.sobe{opacity:var(--op,1);transform:scale(var(--esc,1))}}
+
+/* =========================================================
+   ACABAMENTO MAIS SÓBRIO: sombras macias, bordas finas, menos "adesivo"
+   ========================================================= */
+:root{--sombra:0 24px 50px -28px rgba(6,42,61,.45),0 2px 6px -2px rgba(6,42,61,.12);--borda:1px solid rgba(6,42,61,.12)}
+.btn{border-width:1.5px}
+.btn-sol{box-shadow:0 10px 24px -12px rgba(6,42,61,.55);border-color:transparent}
+.btn-sol:hover{box-shadow:0 14px 30px -12px rgba(6,42,61,.6);transform:translateY(-1px)}
+.btn-sol:active{transform:translateY(1px);box-shadow:0 6px 14px -8px rgba(6,42,61,.5)}
+.mapa{border:0;box-shadow:var(--sombra)}
+.pino b{border-width:1px;border-color:rgba(6,42,61,.25);box-shadow:0 2px 6px rgba(6,42,61,.15)}
+.pino i{border-width:2.5px;box-shadow:0 0 0 1px rgba(6,42,61,.4)}
+.mapa-rosa{border-width:1px}
+.regua{border:1px solid rgba(155,233,223,.25);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.filtro{border:1px solid rgba(6,42,61,.2)}
+.filtro.on{border-color:var(--mar)}
+.bilhete{border:var(--borda);box-shadow:var(--sombra)}
+.bilhete:hover{box-shadow:0 30px 60px -28px rgba(6,42,61,.55),0 2px 6px -2px rgba(6,42,61,.12);transform:translateY(-4px)}
+.b-picote::before,.b-picote::after{border:0}
+.b-hora{border:0;box-shadow:0 4px 12px -4px rgba(6,42,61,.4)}
+.b-nome{font-size:29px}
+.chip{background:transparent;border-color:rgba(6,42,61,.18)}
+.passos li::before{font-size:22px;width:46px;height:46px}
+.chat{border:var(--borda);box-shadow:var(--sombra);border-radius:22px}
+.postal{--r:0deg;box-shadow:var(--sombra);border-radius:6px}
+.postal:nth-child(odd){transform:rotate(-1deg)}
+.postal:nth-child(even){transform:rotate(1deg)}
+.postais.foco .postal.ativo{transform:translateY(-6px) scale(1.02)}
+.postal .carimbo{width:70px;height:70px;background:rgba(6,42,61,.35);border-style:solid;border-width:1px;transform:rotate(-8deg);backdrop-filter:blur(2px)}
+.postal .legenda{font-style:normal;font-weight:700;font-size:15px}
+.trans-fotos img{border:0;box-shadow:var(--sombra)}
+.trans-dados{border-top-width:1px}
+.faq{border-top-width:1px}
+.faq summary::after{border-width:1.5px}
+.mochila{border:var(--borda);box-shadow:var(--sombra)}
+.mochila input{border-width:1.5px}
+.fb-form{border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.estrela.on{transform:scale(1.06)}
+.campo input,.campo select,.campo textarea{border:1px solid rgba(6,42,61,.25)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--turquesa);outline-offset:1px;border-color:var(--mar)}
+.contador{border:1px solid rgba(6,42,61,.25)}
+.inclui{border:var(--borda);background:#fff}
+.g-reserva{border:var(--borda)}
+.gaveta{box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.flutua{border:0;box-shadow:0 14px 30px -12px rgba(6,42,61,.55)}
+.merg-status{font-size:12.5px}
+@media (max-width:760px){.postal:nth-child(n){transform:none}.bilhete.sobe.visto,.bilhete.sobe{transform:scale(var(--esc,1))}}
