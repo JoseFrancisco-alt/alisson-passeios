@@ -2,70 +2,82 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paçoca · Passeios em Alagoas</title>
-<meta name="description" content="Passeios com guia em Maceió e Alagoas: Piscinas naturais de Pajuçara, Gunga, Maragogi, São Miguel dos Milagres e mais. Reserve pelo WhatsApp.">
-<meta property="og:title" content="Paçoca · Passeios em Alagoas">
-<meta property="og:description" content="Piscinas de Pajuçara, Gunga, Maragogi, Milagres e mais. Reserve pelo WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alisson Passeios · Alagoas</title>
+<meta name="description" content="Passeios com guia em Maceió e Alagoas: Piscinas naturais de Pajuçara, Gunga, Maragogi, São Miguel dos Milagres e mais. Busca no hotel e reserva pelo WhatsApp.">
+<meta property="og:title" content="Alisson Passeios · Alagoas">
+<meta property="og:description" content="Piscinas de Pajuçara, Gunga, Maragogi, Milagres e mais. Busca no hotel e reserva pelo WhatsApp.">
 <meta property="og:image" content="img/pajucara-1.jpg">
 <meta name="theme-color" content="#062a3d">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
+<!-- o céu: muda de cor com a "hora do passeio" -->
+<div class="ceu" id="ceu" aria-hidden="true"><div class="ceu-cortina" id="ceu-cortina"></div></div>
+
 <header class="topo">
   <div class="wrap topo-in">
-    <a href="#inicio" class="marca" aria-label="Paçoca, início">
+    <a href="#inicio" class="marca" aria-label="Alisson Passeios, início">
       <img src="img/icone.svg" alt="">
-      <span><b>Paçoca</b><small>Guia de turismo · Alagoas</small></span>
+      <span><b>Alisson</b><small>Passeios · Alagoas</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#litoral">Mapa</a>
       <a href="#pajucara">Pajuçara</a>
       <a href="#passeios">Passeios</a>
-      <a href="#feedback">Feedback</a>
+      <a href="#reservar">Como reservar</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-sol js-whats" data-msg="Oi, Paçoca! Vim pelo site e quero saber dos passeios." href="#">WhatsApp</a>
+    <a class="btn btn-sol js-whats js-ima topo-btn" data-msg="Oi, Alisson! Vim pelo site e quero saber dos passeios." href="#">WhatsApp</a>
+  </div>
+  <!-- relógio do passeio: o sol anda da busca no hotel até a noite -->
+  <div class="relogio" aria-hidden="true">
+    <div class="relogio-linha"><span class="relogio-sol" id="relogio-sol"><i></i><b id="relogio-hora">5h00</b></span></div>
   </div>
 </header>
 
 <main>
-  <!-- ABERTURA: a foto meio fora, meio dentro d'água -->
-  <section class="hero" id="inicio">
+  <!-- ABERTURA -->
+  <section class="hero" id="inicio" data-ceu="madrugada">
     <picture class="hero-foto">
       <source media="(min-width: 760px)" srcset="img/pajucara-1.jpg">
       <img src="img/capa.jpg" alt="Jangadas nas piscinas naturais de Pajuçara">
     </picture>
     <div class="hero-sombra" aria-hidden="true"></div>
     <div class="wrap hero-acima">
-      <p class="rotulo"><span class="ponto"></span>Maceió · Alagoas</p>
+      <p class="rotulo"><span class="ponto"></span>Guia de turismo · Maceió, Alagoas</p>
       <h1>Passeios com<br>quem conhece<br><span class="sol">a maré.</span></h1>
     </div>
-    <div class="agua" aria-hidden="true">
-      <div class="onda onda-1"></div>
-      <div class="onda onda-2"></div>
-    </div>
-    <div class="hero-abaixo">
+    <div class="agua" aria-hidden="true"><div class="onda onda-1"></div><div class="onda onda-2"></div></div>
+    <div class="hero-abaixo js-ondula">
       <div class="wrap hero-abaixo-in">
-        <p class="lead">Piscinas naturais de Pajuçara, Gunga, Maragogi, Milagres e mais 6 roteiros. Busca no hotel, guia do começo ao fim e reserva direto comigo no WhatsApp.</p>
+        <p class="lead">Piscinas naturais de Pajuçara, Gunga, Maragogi, Milagres e mais 6 roteiros pelo litoral de Alagoas. Busca no hotel, guia do começo ao fim e reserva direto comigo no WhatsApp.</p>
         <div class="acoes">
-          <a class="btn btn-sol btn-lg js-whats" data-msg="Oi, Paçoca! Quero reservar um passeio." href="#">Reservar no WhatsApp</a>
+          <a class="btn btn-sol btn-lg js-whats js-ima" data-msg="Oi, Alisson! Quero reservar um passeio." href="#">Reservar no WhatsApp</a>
           <a class="btn btn-linha btn-lg" href="#passeios">Ver os passeios</a>
         </div>
+      </div>
+      <div class="wrap numeros">
+        <div><b data-conta="10">10</b><span>roteiros pelo litoral</span></div>
+        <div><b data-conta="230" data-pre="≈">≈230</b><span>km de costa, do norte ao sul</span></div>
+        <div><b>5h00</b><span>primeira busca no hotel</span></div>
+        <div><b>15h00</b><span>de volta pro hotel</span></div>
       </div>
     </div>
   </section>
 
   <!-- MAPA DO LITORAL -->
-  <section class="sec litoral" id="litoral">
+  <section class="sec litoral" id="litoral" data-ceu="amanhecer">
     <div class="wrap">
       <div class="sec-topo">
         <p class="rotulo">O litoral inteiro</p>
-        <h2>Do Maragogi<br>à foz do Velho Chico</h2>
+        <h2 class="morfo">Do Maragogi<br>à foz do Velho Chico</h2>
         <p class="lead">Toque num ponto pra ver o passeio. A distância é contada a partir de Maceió.</p>
       </div>
     </div>
@@ -81,11 +93,11 @@
   </section>
 
   <!-- DESTAQUE: PAJUÇARA -->
-  <section class="sec pajucara" id="pajucara">
+  <section class="sec pajucara claro" id="pajucara" data-ceu="mar">
     <div class="wrap paju-grid">
       <div class="paju-texto">
         <p class="rotulo rotulo-claro">O carro-chefe</p>
-        <h2>Piscinas naturais<br>de Pajuçara</h2>
+        <h2 class="morfo">Piscinas naturais<br>de Pajuçara</h2>
         <p class="lead">A jangada sai da orla e, uns 2 km mar adentro, para em cima dos arrecifes. Quando a maré seca, o mar vira piscina: água na cintura, transparente, e os peixinhos chegam perto.</p>
         <ul class="paju-lista">
           <li><b>Travessia de jangada</b><span>Com a vela colorida dos jangadeiros da praia</span></li>
@@ -93,19 +105,16 @@
           <li><b>Guia junto</b><span>Do embarque até a volta pra orla</span></li>
         </ul>
         <div class="acoes">
-          <a class="btn btn-sol btn-lg js-whats" data-msg="Oi, Paçoca! Quero ir nas Piscinas naturais de Pajuçara. Qual o próximo dia de maré boa?" href="#">Perguntar a próxima maré boa</a>
-          <button class="btn btn-linha-claro btn-lg js-abrir" data-id="pajucara">Ver detalhes</button>
+          <a class="btn btn-sol btn-lg js-whats js-ima" data-msg="Oi, Alisson! Quero ir nas Piscinas naturais de Pajuçara. Qual o próximo dia de maré boa?" href="#">Perguntar a próxima maré boa</a>
+          <button class="btn btn-linha btn-lg js-abrir" data-id="pajucara">Ver detalhes</button>
         </div>
       </div>
 
-      <!-- Régua de maré: o que decide o passeio -->
       <figure class="regua" aria-labelledby="regua-leg">
-        <div class="regua-tela">
+        <div class="regua-tela js-ondula">
           <img src="img/pajucara-4.jpg" alt="Turista nas piscinas naturais rodeado de peixes" class="regua-foto">
           <div class="regua-agua" id="regua-agua"><span class="regua-nivel" id="regua-nivel">0.2 m</span></div>
-          <ol class="regua-marcas" aria-hidden="true">
-            <li>2.0</li><li>1.5</li><li>1.0</li><li>0.5</li><li>0.0</li>
-          </ol>
+          <ol class="regua-marcas" aria-hidden="true"><li>2.0</li><li>1.5</li><li>1.0</li><li>0.5</li><li>0.0</li></ol>
         </div>
         <div class="regua-controle">
           <label for="mare">Arraste a maré</label>
@@ -115,36 +124,85 @@
         <figcaption>A jangada só sai com a maré baixa (abaixo de ≈0.5 m). Por isso o horário muda todo dia. <a class="link" href="https://tabuademares.com/br/alagoas/maceio" target="_blank" rel="noopener">Tábua de marés de Maceió</a></figcaption>
       </figure>
     </div>
+  </section>
 
-    <div class="paju-faixa" aria-label="Fotos de Pajuçara">
-      <img src="img/pajucara-3.jpg" alt="Jangadas com velas coloridas sobre os arrecifes" loading="lazy">
-      <img src="img/pajucara-2.jpg" alt="Jangada vermelha em água transparente com a orla ao fundo" loading="lazy">
-      <img src="img/pajucara-1.jpg" alt="Jangadas e turistas nas piscinas naturais" loading="lazy">
-      <img src="img/maragogi-2.jpg" alt="Foto meio dentro, meio fora d'água com peixes listrados" loading="lazy">
+  <!-- MÁSCARA EMBAÇADA: limpar pra ver debaixo d'água -->
+  <section class="sec mergulho claro" id="mergulho" data-ceu="fundo">
+    <div class="wrap merg-grid">
+      <div>
+        <p class="rotulo rotulo-claro">Debaixo d'água</p>
+        <h2 class="morfo">Embaçou?<br>Passa o dedo.</h2>
+        <p class="lead">Na piscina natural a máscara embaça e é só limpar. Limpa essa aqui pra ver como é a água de Maragogi.</p>
+        <p class="merg-status" id="merg-status">Vidro 0% limpo</p>
+      </div>
+      <div class="mascara" id="mascara">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs><clipPath id="lentes" clipPathUnits="objectBoundingBox"><path d="M.04 .16 C.04 .06 .1 0 .2 0 H.8 C.9 0 .96 .06 .96 .16 V.64 C.96 .84 .87 .96 .74 .96 C.61 .96 .58 .78 .5 .78 C.42 .78 .39 .96 .26 .96 C.13 .96 .04 .84 .04 .64 Z"/></clipPath></defs>
+        </svg>
+        <div class="mascara-alca" aria-hidden="true"></div>
+        <div class="mascara-vidro">
+          <img src="img/maragogi-1.jpg" alt="Turista em Maragogi com cardume de peixes listrados debaixo d'água">
+          <canvas id="neblina" aria-label="Vidro embaçado: arraste o dedo pra limpar" role="img"></canvas>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PASSEIOS: bilhetes de embarque -->
-  <section class="sec passeios" id="passeios">
+  <!-- PASSEIOS -->
+  <section class="sec passeios" id="passeios" data-ceu="dia">
     <div class="wrap">
-      <div class="sec-topo sec-topo-linha">
-        <div>
-          <p class="rotulo">Escolha o seu</p>
-          <h2>Os passeios</h2>
-        </div>
-        <div class="filtros" role="tablist" aria-label="Filtrar por região">
-          <button class="filtro on" data-f="todos" role="tab" aria-selected="true">Todos</button>
-          <button class="filtro" data-f="norte" role="tab" aria-selected="false">Litoral norte</button>
-          <button class="filtro" data-f="sul" role="tab" aria-selected="false">Litoral sul</button>
-        </div>
+      <div class="sec-topo">
+        <p class="rotulo">Escolha o seu</p>
+        <h2 class="morfo">Os passeios</h2>
       </div>
+    </div>
+    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar passeios"></div>
+    <div class="wrap">
       <div class="bilhetes" id="bilhetes"></div>
       <p class="nota-sec">Valores de temporada de verão: confirme comigo no WhatsApp. Taxas de beach club são pagas direto no local.</p>
     </div>
   </section>
 
+  <!-- COMO RESERVAR -->
+  <section class="sec reservar" id="reservar" data-ceu="turquesa">
+    <div class="wrap res-grid">
+      <div>
+        <p class="rotulo">Como reservar</p>
+        <h2 class="morfo">Três mensagens<br>e tá marcado</h2>
+        <ol class="passos">
+          <li><b>Escolhe o passeio e a data</b><span>No site mesmo: abre o passeio, marca o dia e quantas pessoas.</span></li>
+          <li><b>Manda pro WhatsApp</b><span>A mensagem já vai pronta, com tudo que eu preciso saber.</span></li>
+          <li><b>Eu confirmo a busca</b><span>Respondo com o horário que passo no seu hotel.</span></li>
+        </ol>
+      </div>
+      <div class="chat" id="chat" aria-label="Exemplo de conversa de reserva">
+        <div class="chat-topo"><img src="img/icone.svg" alt=""><span><b>Alisson Passeios</b><small id="chat-status">online</small></span></div>
+        <div class="chat-corpo" id="chat-corpo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁLBUM: cartões-postais de quem já foi -->
+  <section class="sec album" id="album" data-ceu="tarde">
+    <div class="wrap">
+      <div class="sec-topo">
+        <p class="rotulo">Lembranças de Alagoas</p>
+        <h2 class="morfo">Postais de<br>quem já foi</h2>
+        <p class="lead">Toque num postal pra ver o passeio.</p>
+      </div>
+    </div>
+    <div class="postais" id="postais">
+      <button class="postal" data-id="maragogi" style="--r:-4deg"><img src="img/maragogi-1.jpg" alt="Turista com peixes em Maragogi" loading="lazy"><span class="carimbo">Maragogi · AL</span><span class="legenda">Os peixes vêm junto</span></button>
+      <button class="postal" data-id="milagres" style="--r:3deg"><img src="img/milagres-2.jpg" alt="Casal numa boia de melancia em água verde" loading="lazy"><span class="carimbo">Milagres · AL</span><span class="legenda">Esse verde existe</span></button>
+      <button class="postal" data-id="pajucara" style="--r:-2deg"><img src="img/pajucara-4.jpg" alt="Selfie meio dentro d'água com peixes" loading="lazy"><span class="carimbo">Maceió · AL</span><span class="legenda">Pajuçara na maré baixa</span></button>
+      <button class="postal" data-id="frances" style="--r:4deg"><img src="img/frances-4.jpg" alt="Letreiro Eu amo Francês na areia" loading="lazy"><span class="carimbo">Marechal · AL</span><span class="legenda">A foto obrigatória</span></button>
+      <button class="postal" data-id="hibiscus" style="--r:-3deg"><img src="img/hibiscus-3.jpg" alt="Criança nadando no parque aquático" loading="lazy"><span class="carimbo">Ipioca · AL</span><span class="legenda">Diversão das crianças</span></button>
+      <button class="postal" data-id="ilhas" style="--r:2deg"><img src="img/ilhas-2.jpg" alt="Pôr do sol sobre a lagoa" loading="lazy"><span class="carimbo">9 Ilhas · AL</span><span class="legenda">E o dia termina assim</span></button>
+    </div>
+  </section>
+
   <!-- TRANSPORTE -->
-  <section class="sec transporte" id="transporte">
+  <section class="sec transporte" id="transporte" data-ceu="areia">
     <div class="wrap trans-grid">
       <div class="trans-fotos">
         <img src="img/van-2.jpg" alt="Van branca de turismo com selo Cadastur" loading="lazy">
@@ -152,7 +210,7 @@
       </div>
       <div>
         <p class="rotulo">Transporte</p>
-        <h2>Busca no hotel,<br>volta no hotel</h2>
+        <h2 class="morfo">Busca no hotel,<br>volta no hotel</h2>
         <p class="lead">Van de turismo registrada no Cadastur, o cadastro do Ministério do Turismo. Você só desce do quarto na hora marcada.</p>
         <dl class="trans-dados">
           <div><dt>Embarque</dt><dd>Entre 5h00 e 7h30, conforme o destino</dd></div>
@@ -163,12 +221,36 @@
     </div>
   </section>
 
+  <!-- DÚVIDAS + MOCHILA -->
+  <section class="sec duvidas" id="duvidas" data-ceu="dia">
+    <div class="wrap duv-grid">
+      <div>
+        <p class="rotulo">Antes de ir</p>
+        <h2 class="morfo">Dúvidas</h2>
+        <div class="faq">
+          <details><summary>Vocês buscam no hotel?</summary><p>Sim, nos passeios com transporte. O horário depende do destino: Maragogi sai às 5h00, Milagres às 6h30 e o Gunga às 7h00. A volta pro hotel é por volta das 15h00.</p></details>
+          <details><summary>O que não está incluso?</summary><p>As taxas dos beach clubs, pagas direto no local: R$ 30 de day use em Maragogi e R$ 50 de entrada em Milagres. O que você consumir nos restaurantes e barracas também é por sua conta.</p></details>
+          <details><summary>Por que Pajuçara não tem horário fixo?</summary><p>Porque as piscinas só aparecem na maré baixa, e o horário da maré muda todo dia. Me chama no WhatsApp com a data que eu digo a melhor hora.</p></details>
+          <details><summary>E se o tempo virar?</summary><p>A ordem das paradas pode mudar conforme o tempo, pra você aproveitar cada praia na melhor hora.</p></details>
+          <details><summary>O Caminho de Moisés sempre aparece?</summary><p>Depende da maré no dia do passeio. Pode estar visível ou não.</p></details>
+          <details><summary>Como faço o pagamento?</summary><p>A gente combina no WhatsApp na hora de reservar.</p></details>
+        </div>
+      </div>
+      <aside class="mochila" aria-labelledby="mochila-tit">
+        <p class="mochila-tit" id="mochila-tit">Mochila do passeio</p>
+        <p class="mochila-sub">Vai marcando. Fica salvo neste aparelho.</p>
+        <ul id="mochila"></ul>
+        <p class="mochila-conta" id="mochila-conta"></p>
+      </aside>
+    </div>
+  </section>
+
   <!-- FEEDBACK -->
-  <section class="sec feedback" id="feedback">
+  <section class="sec feedback claro" id="feedback" data-ceu="entardecer">
     <div class="wrap fb-grid">
       <div>
         <p class="rotulo rotulo-claro">Já foi comigo?</p>
-        <h2>Conta como<br>foi o passeio</h2>
+        <h2 class="morfo">Conta como<br>foi o passeio</h2>
         <p class="lead">Sua opinião vai direto pro meu WhatsApp e ajuda o próximo turista a escolher.</p>
       </div>
       <form class="fb-form" id="fb-form">
@@ -177,36 +259,22 @@
           <div class="estrelas-linha" id="estrelas"></div>
           <p class="estrelas-txt" id="estrelas-txt">Toque nas estrelas-do-mar</p>
         </fieldset>
-        <label class="campo">
-          <span>Qual passeio?</span>
-          <select id="fb-passeio"></select>
-        </label>
-        <label class="campo">
-          <span>Seu nome</span>
-          <input id="fb-nome" type="text" autocomplete="given-name" placeholder="Ex.: Ana, de São Paulo">
-        </label>
-        <label class="campo">
-          <span>O que achou?</span>
-          <textarea id="fb-texto" rows="3" placeholder="O que mais gostou, o que dá pra melhorar…"></textarea>
-        </label>
-        <button class="btn btn-sol btn-lg" type="submit">Enviar pelo WhatsApp</button>
+        <label class="campo"><span>Qual passeio?</span><select id="fb-passeio"></select></label>
+        <label class="campo"><span>Seu nome</span><input id="fb-nome" type="text" autocomplete="given-name" placeholder="Ex.: Ana, de São Paulo"></label>
+        <label class="campo"><span>O que achou?</span><textarea id="fb-texto" rows="3" placeholder="O que mais gostou, o que dá pra melhorar…"></textarea></label>
+        <button class="btn btn-sol btn-lg js-ima" type="submit">Enviar pelo WhatsApp</button>
       </form>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
-  <div class="agua agua-rodape" aria-hidden="true">
-    <div class="onda onda-1"></div>
-  </div>
+<footer class="rodape claro" data-ceu="noite">
   <div class="wrap rodape-in">
-    <div>
-      <a href="#inicio" class="marca"><img src="img/icone.svg" alt=""><span><b>Paçoca</b><small>Guia de turismo · Maceió, Alagoas</small></span></a>
-    </div>
+    <div><a href="#inicio" class="marca"><img src="img/icone.svg" alt=""><span><b>Alisson</b><small>Passeios · Maceió, Alagoas</small></span></a></div>
     <div>
       <h4>Reservas</h4>
       <ul>
-        <li><a class="js-whats" data-msg="Oi, Paçoca! Quero reservar um passeio." href="#">WhatsApp</a></li>
+        <li><a class="js-whats" data-msg="Oi, Alisson! Quero reservar um passeio." href="#">WhatsApp</a></li>
         <li><a href="#passeios">Todos os passeios</a></li>
         <li><a href="#feedback">Deixar feedback</a></li>
       </ul>
@@ -215,20 +283,27 @@
       <h4>Mais procurados</h4>
       <ul>
         <li><a href="#pajucara">Piscinas de Pajuçara</a></li>
-        <li><a href="#" class="js-abrir" data-id="gunga">Praia do Gunga</a></li>
-        <li><a href="#" class="js-abrir" data-id="maragogi">Maragogi</a></li>
+        <li><a href="#p-gunga">Praia do Gunga</a></li>
+        <li><a href="#p-maragogi">Maragogi</a></li>
       </ul>
     </div>
   </div>
-  <div class="rodape-grande" aria-hidden="true">PAÇOCA</div>
+  <div class="rodape-grande" id="rodape-grande" aria-hidden="true">ALISSON</div>
   <div class="wrap rodape-fim">
-    <span>Paçoca · Passeios em Alagoas</span>
+    <span>Alisson Passeios · Alagoas</span>
     <span class="assina"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34.7 11.5 V28.5 L20 37 L5.3 28.5 V11.5 Z" fill="#0c1530" stroke="#a9a6e8" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="22" text-anchor="middle" dominant-baseline="middle" font-family="Public Sans,sans-serif" font-weight="700" font-size="19" fill="#fff">á</text></svg>feito por <b>Ávia</b> · sistemas sob medida</span>
   </div>
 </footer>
 
+<!-- botão flutuante: aparece depois da abertura -->
+<a class="flutua js-whats" id="flutua" data-msg="Oi, Alisson! Quero reservar um passeio." href="#" aria-label="Reservar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span>Reservar no WhatsApp</span>
+</a>
+
 <!-- DETALHE DO PASSEIO -->
 <dialog class="gaveta" id="gaveta" aria-labelledby="g-nome">
+  <div class="g-puxador" aria-hidden="true"></div>
   <div class="g-fotos" id="g-fotos"></div>
   <div class="g-corpo">
     <button class="g-fechar" id="g-fechar" aria-label="Fechar">✕</button>
@@ -247,10 +322,12 @@
         </label>
       </div>
       <button class="btn btn-sol btn-lg btn-cheio" type="submit">Mandar pro WhatsApp</button>
+      <button class="g-cal" type="button" id="g-cal" hidden>Salvar a busca no calendário do celular</button>
     </form>
   </div>
 </dialog>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>

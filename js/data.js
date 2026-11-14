@@ -1,17 +1,18 @@
-/* Paçoca · Passeios em Alagoas — conteúdo editável
+/* Alisson Passeios · Alagoas — conteúdo editável
    WHATS: só números, com DDI e DDD (ex.: "5582999999999"). Vazio = o WhatsApp abre pra escolher o contato.
    preco: número (ex.: 160) mostra "R$ 160 por pessoa"; null mostra "Valor de temporada no WhatsApp". */
 window.SITE = {
   WHATS: "",
   INSTAGRAM: "",
-  nome: "Paçoca",
+  nome: "Alisson",
+  marca: "Alisson Passeios",
   cidade: "Maceió · Alagoas"
 };
 
 /* km: distância aproximada de Maceió pela orla (negativo = litoral sul). */
 window.PASSEIOS = [
   {
-    id: "pajucara", nome: "Piscinas naturais de Pajuçara", curto: "Pajuçara", km: 0, regiao: "Maceió",
+    id: "pajucara", tags: ["piscinas","barco"], nome: "Piscinas naturais de Pajuçara", curto: "Pajuçara", km: 0, regiao: "Maceió",
     destaque: true, preco: null,
     fotos: ["pajucara-1", "pajucara-2", "pajucara-3", "pajucara-4"],
     resumo: "De jangada até as piscinas que aparecem no meio do mar, a uns 2 km da orla. Na maré baixa a água fica rasa, transparente e cheia de peixinhos.",
@@ -27,7 +28,7 @@ window.PASSEIOS = [
     obs: "O horário muda todo dia: a jangada só sai quando a maré está baixa."
   },
   {
-    id: "gunga", nome: "Praia do Gunga", curto: "Gunga", km: -45, regiao: "Roteiro · litoral sul",
+    id: "gunga", tags: ["praia"], embarque: "07:00", nome: "Praia do Gunga", curto: "Gunga", km: -45, regiao: "Roteiro · litoral sul",
     preco: null,
     fotos: ["gunga-1", "gunga-2"],
     resumo: "O mirante do coqueiral, as falésias coloridas e o mar de duas cores do litoral sul, com paradas no Francês e na Barra de São Miguel.",
@@ -44,7 +45,7 @@ window.PASSEIOS = [
     obs: "A ordem das paradas pode mudar conforme o tempo."
   },
   {
-    id: "maragogi", nome: "Maragogi", curto: "Maragogi", km: 130, regiao: "Litoral norte",
+    id: "maragogi", tags: ["piscinas","barco"], embarque: "05:00", nome: "Maragogi", curto: "Maragogi", km: 130, regiao: "Litoral norte",
     preco: null,
     fotos: ["maragogi-1", "maragogi-2"],
     resumo: "Catamarã de cerca de 3 horas até as piscinas naturais e o Caminho de Moisés, saindo do beach club na Praia de Barra Grande.",
@@ -61,7 +62,7 @@ window.PASSEIOS = [
     obs: "O Caminho de Moisés só aparece se a maré deixar."
   },
   {
-    id: "milagres", nome: "São Miguel dos Milagres", curto: "Milagres", km: 100, regiao: "Litoral norte",
+    id: "milagres", tags: ["beachclub"], embarque: "06:30", nome: "São Miguel dos Milagres", curto: "Milagres", km: 100, regiao: "Litoral norte",
     preco: null,
     fotos: ["milagres-1", "milagres-2"],
     resumo: "Um dia na Praia de Porto da Rua, no beach club Sonhos de Milagres: piscina, espreguiçadeiras e mar verde-claro na frente.",
@@ -76,7 +77,7 @@ window.PASSEIOS = [
     ]
   },
   {
-    id: "frances", nome: "Praia do Francês", curto: "Francês", km: -22, regiao: "Marechal Deodoro",
+    id: "frances", tags: ["praia"], nome: "Praia do Francês", curto: "Francês", km: -22, regiao: "Marechal Deodoro",
     preco: null,
     fotos: ["frances-1", "frances-4", "frances-2", "frances-3"],
     resumo: "Mar calmo protegido pelos arrecifes de um lado, ondas do outro, barracas coloridas na areia e o letreiro Eu ❤ Francês.",
@@ -84,7 +85,7 @@ window.PASSEIOS = [
     destaques: ["Arrecifes", "Barracas na areia", "Letreiro pra foto"]
   },
   {
-    id: "paripueira", nome: "Paripueira", curto: "Paripueira", km: 30, regiao: "Litoral norte",
+    id: "paripueira", tags: ["piscinas","beachclub"], nome: "Paripueira", curto: "Paripueira", km: 30, regiao: "Litoral norte",
     preco: null,
     fotos: ["paripueira-1", "paripueira-2"],
     resumo: "Piscinas naturais de água calma e o Mar & Cia Beach Bar como base: praia, lojas, banheiros, duchas e saída dos barcos.",
@@ -92,7 +93,7 @@ window.PASSEIOS = [
     apoio: "Mar & Cia Beach Bar: praia, lojas, banheiros, duchas e barcos."
   },
   {
-    id: "hibiscus", nome: "Hibiscus Beach Club", curto: "Hibiscus", km: 23, regiao: "Ipioca · Maceió",
+    id: "hibiscus", tags: ["beachclub","criancas"], nome: "Hibiscus Beach Club", curto: "Hibiscus", km: 23, regiao: "Ipioca · Maceió",
     preco: null,
     fotos: ["hibiscus-1", "hibiscus-2", "hibiscus-3"],
     resumo: "Beach club no litoral norte de Maceió, com mesas na areia debaixo dos coqueiros e parque aquático pra criançada.",
@@ -100,14 +101,14 @@ window.PASSEIOS = [
     destaques: ["Mesas na areia", "Parque aquático kids"]
   },
   {
-    id: "marape", nome: "Dunas de Marapé", curto: "Marapé", km: -75, regiao: "Jequiá da Praia",
+    id: "marape", tags: ["dunas","praia"], nome: "Dunas de Marapé", curto: "Marapé", km: -75, regiao: "Jequiá da Praia",
     preco: null,
     fotos: ["marape-1", "marape-2"],
     resumo: "Onde o rio encontra o mar: dunas, coqueiral e duas praias separadas pela foz. Na placa da entrada: “o paraíso existe e ele é aqui”.",
     inclui: ["transporte", "guia"]
   },
   {
-    id: "ilhas", nome: "Passeio das 9 Ilhas", curto: "9 Ilhas", km: -20, regiao: "Lagoas de Marechal",
+    id: "ilhas", tags: ["barco"], nome: "Passeio das 9 Ilhas", curto: "9 Ilhas", km: -20, regiao: "Lagoas de Marechal",
     preco: null,
     fotos: ["ilhas-1", "ilhas-2"],
     resumo: "Barco pelas lagoas, passando entre as ilhas, com o pôr do sol na volta.",
@@ -115,7 +116,7 @@ window.PASSEIOS = [
     destaques: ["Barco nas lagoas", "Pôr do sol"]
   },
   {
-    id: "foz", nome: "Foz do Rio São Francisco", curto: "Foz", km: -140, regiao: "Piaçabuçu",
+    id: "foz", tags: ["barco","dunas"], nome: "Foz do Rio São Francisco", curto: "Foz", km: -140, regiao: "Piaçabuçu",
     preco: null,
     fotos: ["foz-1", "foz-2"],
     resumo: "Barco pelo Velho Chico até onde ele encontra o mar, com caminhada pelas dunas de areia dourada.",
@@ -123,6 +124,11 @@ window.PASSEIOS = [
     destaques: ["Barco no rio", "Dunas"]
   }
 ];
+
+window.CATEGORIAS = {
+  piscinas: "Piscinas naturais", beachclub: "Beach club", barco: "Barco e jangada",
+  praia: "Praias", dunas: "Dunas", criancas: "Com crianças"
+};
 
 window.INCLUI = {
   transporte: ["Transporte", "Busca e volta no hotel"],
