@@ -2,8 +2,8 @@
    WHATS: só números, com DDI e DDD (ex.: "5582999999999"). Vazio = o WhatsApp abre pra escolher o contato.
    preco: número (ex.: 160) mostra "R$ 160 por pessoa"; null mostra "Valor de temporada no WhatsApp". */
 window.SITE = {
-  WHATS: "",
-  INSTAGRAM: "",
+  WHATS: "5582994324315",
+  INSTAGRAM: "_alissonjr76",
   nome: "Alisson",
   marca: "Alisson Passeios",
   cidade: "Maceió · Alagoas"
@@ -15,13 +15,13 @@ window.PASSEIOS = [
     id: "pajucara", tags: ["piscinas","barco"], nome: "Piscinas naturais de Pajuçara", curto: "Pajuçara", km: 0, regiao: "Maceió",
     destaque: true, preco: null,
     fotos: ["pajucara-1", "pajucara-2", "pajucara-3", "pajucara-4"],
-    resumo: "De jangada até as piscinas que aparecem no meio do mar, a uns 2 km da orla. Na maré baixa a água fica rasa, transparente e cheia de peixinhos.",
+    resumo: "A jangada parte da orla de Pajuçara e percorre aproximadamente 2 km mar adentro até os arrecifes de corais. Peixinhos, corais e águas cristalinas nas piscinas naturais.",
     horario: "Saída conforme a maré baixa",
-    inclui: ["guia"],
-    destaques: ["Travessia de jangada", "Água na cintura", "Peixes de perto"],
+    inclui: ["jangadeiro"],
+    destaques: ["Travessia de jangada a motor", "Bancos de areia", "Peixes de perto"],
     roteiro: [
       ["Maré baixa", "Encontro na orla de Pajuçara"],
-      ["Travessia", "Jangada até as piscinas naturais"],
+      ["Travessia", "Jangada a motor até as piscinas naturais"],
       ["No mar", "Banho, fotos e os peixinhos em volta"],
       ["Volta", "Retorno de jangada pra orla"]
     ],
@@ -45,16 +45,16 @@ window.PASSEIOS = [
     obs: "A ordem das paradas pode mudar conforme o tempo."
   },
   {
-    id: "maragogi", tags: ["piscinas","barco"], embarque: "05:00", nome: "Maragogi", curto: "Maragogi", km: 130, regiao: "Litoral norte",
+    id: "maragogi", tags: ["piscinas","barco"], nome: "Maragogi", curto: "Maragogi", km: 130, regiao: "Litoral norte",
     preco: null,
     fotos: ["maragogi-1", "maragogi-2"],
     resumo: "Catamarã de cerca de 3 horas até as piscinas naturais e o Caminho de Moisés, saindo do beach club na Praia de Barra Grande.",
-    horario: "Embarque 5h00–5h30 · retorno 15h00",
+    horario: "Horário a verificar: muda conforme a maré. Confirme no WhatsApp.",
     inclui: ["transporte", "guia", "catamara"],
     apoio: "Beach Club Sonhos de Maragogi: restaurante, banheiros e chuveiros.",
     taxa: "Day use do beach club: R$ 30 por pessoa, pago no local.",
     roteiro: [
-      ["5h00", "Embarque no hotel"],
+      ["A verificar", "Embarque no hotel (horário conforme a maré)"],
       ["Barra Grande", "Chegada ao Beach Club Sonhos de Maragogi"],
       ["Catamarã", "≈3 h: piscinas naturais e Caminho de Moisés"],
       ["15h00", "Retorno aos hotéis"]
@@ -132,7 +132,8 @@ window.CATEGORIAS = {
 
 window.INCLUI = {
   transporte: ["Transporte", "Busca e volta no hotel"],
-  guia: ["Guia de turismo", "Do começo ao fim"],
+  guia: ["Acompanhamento", "Da agência, do começo ao fim"],
+  jangadeiro: ["Jangadeiro junto", "Do embarque até a volta pra orla"],
   apoio: ["Ponto de apoio", "Banheiro, ducha e sombra"],
   catamara: ["Catamarã", "Passeio de ≈3 horas"]
 };
