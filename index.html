@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paçoca · Passeios em Alagoas</title>
+<meta name="description" content="Passeios com guia em Maceió e Alagoas: Piscinas naturais de Pajuçara, Gunga, Maragogi, São Miguel dos Milagres e mais. Reserve pelo WhatsApp.">
+<meta property="og:title" content="Paçoca · Passeios em Alagoas">
+<meta property="og:description" content="Piscinas de Pajuçara, Gunga, Maragogi, Milagres e mais. Reserve pelo WhatsApp.">
+<meta property="og:image" content="img/pajucara-1.jpg">
+<meta name="theme-color" content="#062a3d">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <a href="#inicio" class="marca" aria-label="Paçoca, início">
+      <img src="img/icone.svg" alt="">
+      <span><b>Paçoca</b><small>Guia de turismo · Alagoas</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#litoral">Mapa</a>
+      <a href="#pajucara">Pajuçara</a>
+      <a href="#passeios">Passeios</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+    <a class="btn btn-sol js-whats" data-msg="Oi, Paçoca! Vim pelo site e quero saber dos passeios." href="#">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <!-- ABERTURA: a foto meio fora, meio dentro d'água -->
+  <section class="hero" id="inicio">
+    <picture class="hero-foto">
+      <source media="(min-width: 760px)" srcset="img/pajucara-1.jpg">
+      <img src="img/capa.jpg" alt="Jangadas nas piscinas naturais de Pajuçara">
+    </picture>
+    <div class="hero-sombra" aria-hidden="true"></div>
+    <div class="wrap hero-acima">
+      <p class="rotulo"><span class="ponto"></span>Maceió · Alagoas</p>
+      <h1>Passeios com<br>quem conhece<br><span class="sol">a maré.</span></h1>
+    </div>
+    <div class="agua" aria-hidden="true">
+      <div class="onda onda-1"></div>
+      <div class="onda onda-2"></div>
+    </div>
+    <div class="hero-abaixo">
+      <div class="wrap hero-abaixo-in">
+        <p class="lead">Piscinas naturais de Pajuçara, Gunga, Maragogi, Milagres e mais 6 roteiros. Busca no hotel, guia do começo ao fim e reserva direto comigo no WhatsApp.</p>
+        <div class="acoes">
+          <a class="btn btn-sol btn-lg js-whats" data-msg="Oi, Paçoca! Quero reservar um passeio." href="#">Reservar no WhatsApp</a>
+          <a class="btn btn-linha btn-lg" href="#passeios">Ver os passeios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA DO LITORAL -->
+  <section class="sec litoral" id="litoral">
+    <div class="wrap">
+      <div class="sec-topo">
+        <p class="rotulo">O litoral inteiro</p>
+        <h2>Do Maragogi<br>à foz do Velho Chico</h2>
+        <p class="lead">Toque num ponto pra ver o passeio. A distância é contada a partir de Maceió.</p>
+      </div>
+    </div>
+    <div class="mapa-rolo">
+      <div class="mapa" id="mapa">
+        <svg class="mapa-terra" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1000 V58 C 930 70 880 50 820 62 S 700 78 640 64 S 520 46 470 60 S 360 80 300 66 S 170 48 110 62 S 30 74 0 66 Z"/></svg>
+        <div class="mapa-pontos" id="mapa-pontos"></div>
+        <div class="mapa-rosa" aria-hidden="true"><span>N</span></div>
+        <div class="mapa-lados" aria-hidden="true"><span>← Litoral norte</span><span>Litoral sul →</span></div>
+      </div>
+    </div>
+    <p class="mapa-dica">Arraste o mapa pro lado →</p>
+  </section>
+
+  <!-- DESTAQUE: PAJUÇARA -->
+  <section class="sec pajucara" id="pajucara">
+    <div class="wrap paju-grid">
+      <div class="paju-texto">
+        <p class="rotulo rotulo-claro">O carro-chefe</p>
+        <h2>Piscinas naturais<br>de Pajuçara</h2>
+        <p class="lead">A jangada sai da orla e, uns 2 km mar adentro, para em cima dos arrecifes. Quando a maré seca, o mar vira piscina: água na cintura, transparente, e os peixinhos chegam perto.</p>
+        <ul class="paju-lista">
+          <li><b>Travessia de jangada</b><span>Com a vela colorida dos jangadeiros da praia</span></li>
+          <li><b>Água rasa e clara</b><span>Dá pra ficar de pé e fotografar debaixo d'água</span></li>
+          <li><b>Guia junto</b><span>Do embarque até a volta pra orla</span></li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-sol btn-lg js-whats" data-msg="Oi, Paçoca! Quero ir nas Piscinas naturais de Pajuçara. Qual o próximo dia de maré boa?" href="#">Perguntar a próxima maré boa</a>
+          <button class="btn btn-linha-claro btn-lg js-abrir" data-id="pajucara">Ver detalhes</button>
+        </div>
+      </div>
+
+      <!-- Régua de maré: o que decide o passeio -->
+      <figure class="regua" aria-labelledby="regua-leg">
+        <div class="regua-tela">
+          <img src="img/pajucara-4.jpg" alt="Turista nas piscinas naturais rodeado de peixes" class="regua-foto">
+          <div class="regua-agua" id="regua-agua"><span class="regua-nivel" id="regua-nivel">0.2 m</span></div>
+          <ol class="regua-marcas" aria-hidden="true">
+            <li>2.0</li><li>1.5</li><li>1.0</li><li>0.5</li><li>0.0</li>
+          </ol>
+        </div>
+        <div class="regua-controle">
+          <label for="mare">Arraste a maré</label>
+          <input type="range" id="mare" min="0" max="20" value="2" step="1" aria-describedby="regua-leg">
+          <p id="regua-leg" class="regua-leg"><b id="regua-txt">Maré baixa: piscinas abertas.</b> <span id="regua-sub">A jangada sai.</span></p>
+        </div>
+        <figcaption>A jangada só sai com a maré baixa (abaixo de ≈0.5 m). Por isso o horário muda todo dia. <a class="link" href="https://tabuademares.com/br/alagoas/maceio" target="_blank" rel="noopener">Tábua de marés de Maceió</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="paju-faixa" aria-label="Fotos de Pajuçara">
+      <img src="img/pajucara-3.jpg" alt="Jangadas com velas coloridas sobre os arrecifes" loading="lazy">
+      <img src="img/pajucara-2.jpg" alt="Jangada vermelha em água transparente com a orla ao fundo" loading="lazy">
+      <img src="img/pajucara-1.jpg" alt="Jangadas e turistas nas piscinas naturais" loading="lazy">
+      <img src="img/maragogi-2.jpg" alt="Foto meio dentro, meio fora d'água com peixes listrados" loading="lazy">
+    </div>
+  </section>
+
+  <!-- PASSEIOS: bilhetes de embarque -->
+  <section class="sec passeios" id="passeios">
+    <div class="wrap">
+      <div class="sec-topo sec-topo-linha">
+        <div>
+          <p class="rotulo">Escolha o seu</p>
+          <h2>Os passeios</h2>
+        </div>
+        <div class="filtros" role="tablist" aria-label="Filtrar por região">
+          <button class="filtro on" data-f="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="filtro" data-f="norte" role="tab" aria-selected="false">Litoral norte</button>
+          <button class="filtro" data-f="sul" role="tab" aria-selected="false">Litoral sul</button>
+        </div>
+      </div>
+      <div class="bilhetes" id="bilhetes"></div>
+      <p class="nota-sec">Valores de temporada de verão: confirme comigo no WhatsApp. Taxas de beach club são pagas direto no local.</p>
+    </div>
+  </section>
+
+  <!-- TRANSPORTE -->
+  <section class="sec transporte" id="transporte">
+    <div class="wrap trans-grid">
+      <div class="trans-fotos">
+        <img src="img/van-2.jpg" alt="Van branca de turismo com selo Cadastur" loading="lazy">
+        <img src="img/van-1.jpg" alt="Van com a porta aberta pronta pro embarque" loading="lazy">
+      </div>
+      <div>
+        <p class="rotulo">Transporte</p>
+        <h2>Busca no hotel,<br>volta no hotel</h2>
+        <p class="lead">Van de turismo registrada no Cadastur, o cadastro do Ministério do Turismo. Você só desce do quarto na hora marcada.</p>
+        <dl class="trans-dados">
+          <div><dt>Embarque</dt><dd>Entre 5h00 e 7h30, conforme o destino</dd></div>
+          <div><dt>Retorno</dt><dd>Por volta das 15h00</dd></div>
+          <div><dt>Cadastur</dt><dd>Turismo regularizado</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="sec feedback" id="feedback">
+    <div class="wrap fb-grid">
+      <div>
+        <p class="rotulo rotulo-claro">Já foi comigo?</p>
+        <h2>Conta como<br>foi o passeio</h2>
+        <p class="lead">Sua opinião vai direto pro meu WhatsApp e ajuda o próximo turista a escolher.</p>
+      </div>
+      <form class="fb-form" id="fb-form">
+        <fieldset class="estrelas">
+          <legend>Nota do passeio</legend>
+          <div class="estrelas-linha" id="estrelas"></div>
+          <p class="estrelas-txt" id="estrelas-txt">Toque nas estrelas-do-mar</p>
+        </fieldset>
+        <label class="campo">
+          <span>Qual passeio?</span>
+          <select id="fb-passeio"></select>
+        </label>
+        <label class="campo">
+          <span>Seu nome</span>
+          <input id="fb-nome" type="text" autocomplete="given-name" placeholder="Ex.: Ana, de São Paulo">
+        </label>
+        <label class="campo">
+          <span>O que achou?</span>
+          <textarea id="fb-texto" rows="3" placeholder="O que mais gostou, o que dá pra melhorar…"></textarea>
+        </label>
+        <button class="btn btn-sol btn-lg" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="agua agua-rodape" aria-hidden="true">
+    <div class="onda onda-1"></div>
+  </div>
+  <div class="wrap rodape-in">
+    <div>
+      <a href="#inicio" class="marca"><img src="img/icone.svg" alt=""><span><b>Paçoca</b><small>Guia de turismo · Maceió, Alagoas</small></span></a>
+    </div>
+    <div>
+      <h4>Reservas</h4>
+      <ul>
+        <li><a class="js-whats" data-msg="Oi, Paçoca! Quero reservar um passeio." href="#">WhatsApp</a></li>
+        <li><a href="#passeios">Todos os passeios</a></li>
+        <li><a href="#feedback">Deixar feedback</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Mais procurados</h4>
+      <ul>
+        <li><a href="#pajucara">Piscinas de Pajuçara</a></li>
+        <li><a href="#" class="js-abrir" data-id="gunga">Praia do Gunga</a></li>
+        <li><a href="#" class="js-abrir" data-id="maragogi">Maragogi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape-grande" aria-hidden="true">PAÇOCA</div>
+  <div class="wrap rodape-fim">
+    <span>Paçoca · Passeios em Alagoas</span>
+    <span class="assina"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34.7 11.5 V28.5 L20 37 L5.3 28.5 V11.5 Z" fill="#0c1530" stroke="#a9a6e8" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="22" text-anchor="middle" dominant-baseline="middle" font-family="Public Sans,sans-serif" font-weight="700" font-size="19" fill="#fff">á</text></svg>feito por <b>Ávia</b> · sistemas sob medida</span>
+  </div>
+</footer>
+
+<!-- DETALHE DO PASSEIO -->
+<dialog class="gaveta" id="gaveta" aria-labelledby="g-nome">
+  <div class="g-fotos" id="g-fotos"></div>
+  <div class="g-corpo">
+    <button class="g-fechar" id="g-fechar" aria-label="Fechar">✕</button>
+    <p class="rotulo" id="g-regiao"></p>
+    <h3 id="g-nome"></h3>
+    <p class="g-resumo" id="g-resumo"></p>
+    <div id="g-inclui" class="g-inclui"></div>
+    <div id="g-roteiro"></div>
+    <div id="g-extra"></div>
+    <form class="g-reserva" id="g-reserva">
+      <p class="g-reserva-tit">Reservar</p>
+      <div class="g-reserva-campos">
+        <label class="campo"><span>Data</span><input type="date" id="r-data"></label>
+        <label class="campo"><span>Pessoas</span>
+          <span class="contador"><button type="button" data-d="-1" aria-label="Menos uma pessoa">−</button><output id="r-pessoas">2</output><button type="button" data-d="1" aria-label="Mais uma pessoa">+</button></span>
+        </label>
+      </div>
+      <button class="btn btn-sol btn-lg btn-cheio" type="submit">Mandar pro WhatsApp</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
