@@ -29,7 +29,7 @@
   }
 
   /* ---------- o céu: cor por seção, sobe como cortina ---------- */
-  const CEU = { madrugada: "#062a3d", amanhecer: "#fde3c8", mar: "#062a3d", fundo: "#08344a", dia: "#f5ead6", turquesa: "#cdeee8", tarde: "#ffd8ad", areia: "#ecdcbf", entardecer: "#3b2552", noite: "#071c2b" };
+  const CEU = { madrugada: "#0e2430", amanhecer: "#f6efe4", mar: "#0e2430", fundo: "#102f3b", dia: "#fbf8f2", turquesa: "#e9f2ef", tarde: "#f4ebde", areia: "#f1ebe1", entardecer: "#1d2a35", noite: "#0b1c25" };
   const ceu = $("#ceu"), cortina = $("#ceu-cortina");
   let ceuAtual = "madrugada", ultimoY = scrollY, tempo = null;
   const pintaCeu = (t) => {
@@ -61,13 +61,36 @@
     const min = Math.round(5 * 60 + p * (19 * 60 - 5 * 60)); // das 5h00 às 19h00
     hora.textContent = Math.floor(min / 60) + "h" + String(Math.floor((min % 60) / 10) * 10).padStart(2, "0");
     const hz = Math.min(1, scrollY / vh);
-    if (!reduz) heroImg.style.setProperty("--hz", hz.toFixed(3));
+    if (!reduz) hero.style.setProperty("--hz", hz.toFixed(3));
     const fimVisivel = rodape.getBoundingClientRect().top < vh || feedback.getBoundingClientRect().top < vh * 0.6 && feedback.getBoundingClientRect().bottom > 0;
     flutua.classList.toggle("on", scrollY > vh * 0.8 && !fimVisivel);
   };
   let pedido = false;
   addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; quadro(); morfo(); carrossel(); }); } }, { passive: true });
   addEventListener("resize", () => { quadro(); morfo(); posicionaMapa(); });
+
+  /* ---------- abertura: o que está abaixo da linha d'água fica "submerso" ----------
+     copia a foto e o título pra dentro da água, com refração, luz e bolhas */
+  const sub = $("#submerso"), abaixo = $(".hero-abaixo");
+  ["hero-foto", "hero-sombra", "hero-acima"].forEach((c) => {
+    const n = $("." + c, hero).cloneNode(true);
+    $$("[id]", n).forEach((x) => x.removeAttribute("id"));
+    sub.appendChild(n);
+  });
+  $$("img", sub).forEach((i) => i.setAttribute("alt", ""));
+  const luz = document.createElement("div"); luz.className = "luz"; sub.appendChild(luz);
+  for (let k = 0; k < 14; k++) {
+    const b = document.createElement("i"); b.className = "borbulha";
+    b.style.left = (Math.random() * 100).toFixed(1) + "%";
+    b.style.setProperty("--t", (5 + Math.random() * 7).toFixed(1) + "s");
+    b.style.setProperty("--d", (-Math.random() * 10).toFixed(1) + "s");
+    b.style.setProperty("--s", (2 + Math.random() * 5).toFixed(1) + "px");
+    abaixo.appendChild(b);
+  }
+  const encaixa = () => { sub.style.top = -abaixo.offsetTop + "px"; sub.style.height = hero.offsetHeight + "px"; };
+  encaixa(); addEventListener("resize", encaixa); addEventListener("load", encaixa);
+  if (document.fonts) document.fonts.ready.then(encaixa);
+  if (!reduz && !celular()) sub.classList.add("viva");
 
   /* ---------- títulos: a fonte vai de fina e larga a pesada e estreita ---------- */
   const titulos = $$(".morfo");
@@ -79,8 +102,8 @@
       if (r.bottom < -100 || r.top > vh + 100) return;
       const p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.45)));
       const e = 1 - Math.pow(1 - p, 3);
-      t.style.setProperty("--wdth", (130 - e * 58).toFixed(1));
-      t.style.setProperty("--wght", (160 + e * 690).toFixed(0));
+      t.style.setProperty("--wght", (200 + e * 220).toFixed(0));
+      t.style.setProperty("--opsz", (40 + e * 104).toFixed(0));
     });
   }
   // título da abertura "engorda" ao carregar
@@ -89,8 +112,8 @@
     const anima = (t) => {
       if (!t0) t0 = t;
       const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 4);
-      h1.style.setProperty("--wdth", (140 - e * 68).toFixed(1));
-      h1.style.setProperty("--wght", (120 + e * 730).toFixed(0));
+      hero.style.setProperty("--wght", (200 + e * 180).toFixed(0));
+      hero.style.setProperty("--opsz", (30 + e * 114).toFixed(0));
       if (p < 1) requestAnimationFrame(anima);
     };
     requestAnimationFrame(anima);
@@ -139,7 +162,7 @@
   /* ---------- MAPA DO LITORAL + jangadinha ---------- */
   const kms = P.map((p) => p.km), kmMin = Math.min(...kms), kmMax = Math.max(...kms);
   const ordem = [...P].sort((a, b) => b.km - a.km);
-  const JANGADA = '<svg class="mapa-barco" id="mapa-barco" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 V28 H8 Z" fill="#ff6b3d" stroke="#062a3d" stroke-width="2" stroke-linejoin="round"/><path d="M22 9 V28 H31 Z" fill="#fff" stroke="#062a3d" stroke-width="2" stroke-linejoin="round"/><path d="M5 30 H35 L31 36 H9 Z" fill="#ffc83d" stroke="#062a3d" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const JANGADA = '<svg class="mapa-barco" id="mapa-barco" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 V28 H9 Z" fill="#fbf8f2"/><path d="M22 10 V28 H30 Z" fill="#d9c7a6"/><path d="M6 30 H34 L30 35 H10 Z" fill="#0e2430"/></svg>';
   $("#mapa-pontos").innerHTML = JANGADA + ordem.map((p, i) => {
     const f = (kmMax - p.km) / (kmMax - kmMin);
     const x = 6 + f * 88, y = i % 2 ? 70 : 42;
@@ -308,7 +331,7 @@
       ctx.beginPath(); ctx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 3 + 0.6, 0, 7);
       ctx.fillStyle = "rgba(255,255,255," + (Math.random() * 0.5 + 0.2) + ")"; ctx.fill();
     }
-    ctx.fillStyle = "rgba(6,42,61,.55)"; ctx.font = "800 " + Math.max(15, r.width / 24) + "px 'Public Sans',sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(14,36,48,.5)"; ctx.font = "600 " + Math.max(14, r.width / 26) + "px Manrope,sans-serif"; ctx.textAlign = "center";
     ctx.fillText("passa o dedo aqui", r.width / 2, r.height * 0.42);
     ctx.globalCompositeOperation = "destination-out";
   }
@@ -327,7 +350,7 @@
     if (pct > 55) {
       limpo = true; vibra([15, 30, 15]);
       cv.style.transition = "opacity .8s"; cv.style.opacity = "0";
-      const st = $("#merg-status"); st.textContent = "Limpinho! Isso é Maragogi 🐠"; st.classList.add("limpo");
+      const st = $("#merg-status"); st.textContent = "Limpo. Isso é Maragogi."; st.classList.add("limpo");
     }
   };
   let raspando = false;
@@ -343,9 +366,9 @@
   const corpo = $("#chat-corpo"), status = $("#chat-status");
   const CONVERSA = [
     ["eu", "Oi, Alisson! Quero reservar o passeio *Praia do Gunga*.\nData: sábado\nPessoas: 2", 900],
-    ["ele", "Opa! Sábado tem vaga sim 🌴", 1500],
+    ["ele", "Opa! Sábado tem vaga sim.", 1500],
     ["ele", "Passo no seu hotel entre 7h00 e 7h30. Me manda o nome do hotel?", 1400],
-    ["eu", "Fechado! Hotel na Ponta Verde 🙌", 1300]
+    ["eu", "Fechado! Hotel na Ponta Verde.", 1300]
   ];
   let rodou = false;
   const hhmm = (k) => "08:" + String(10 + k * 2).padStart(2, "0");
@@ -380,7 +403,7 @@
   $("#mochila").innerHTML = ITENS.map((t, i) => '<li><label><input type="checkbox" data-i="' + i + '"' + (marcados.includes(i) ? " checked" : "") + "><span>" + t + "</span></label></li>").join("");
   const contaMochila = () => {
     const n = $$("#mochila input:checked").length;
-    $("#mochila-conta").textContent = n === ITENS.length ? "Mochila pronta. Bora pro passeio! 🌴" : n + " de " + ITENS.length + " na mochila";
+    $("#mochila-conta").textContent = n === ITENS.length ? "Mochila pronta. Bom passeio!" : n + " de " + ITENS.length + " na mochila";
   };
   $$("#mochila input").forEach((c) => c.addEventListener("change", () => {
     marcados = $$("#mochila input:checked").map((x) => Number(x.dataset.i)); vibra(8);
@@ -402,7 +425,7 @@
   $("#fb-passeio").innerHTML = P.map((p) => "<option>" + esc(p.nome) + "</option>").join("");
   $("#fb-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!nota) { $("#estrelas-txt").textContent = "Escolhe uma nota primeiro 🙂"; vibra(30); return; }
+    if (!nota) { $("#estrelas-txt").textContent = "Escolha uma nota primeiro"; vibra(30); return; }
     const nome = $("#fb-nome").value.trim(), txt = $("#fb-texto").value.trim();
     abrirWhats("Feedback do passeio *" + $("#fb-passeio").value + "*\nNota: " + "⭐".repeat(nota) + " (" + nota + "/5)" + (nome ? "\nNome: " + nome : "") + (txt ? "\n\n" + txt : ""));
   });
